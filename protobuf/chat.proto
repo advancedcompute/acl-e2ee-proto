@@ -1,0 +1,44 @@
+syntax = "proto3";
+package acl.rpc.e2ee.v1;
+
+import "common.proto";
+import "google/protobuf/timestamp.proto";
+
+service ChatService {
+
+    rpc CreateChat(CreateChatRequest)
+        returns (CreateChatResponse);
+
+    rpc GetChat(GetChatRequest)
+        returns (GetChatResponse);
+}
+
+enum ChatState {
+    CHAT_STATE_UNSPECIFIED = 0;
+    ACTIVE = 1;
+    REVOKED = 2;
+}
+
+message Chat {
+    acl.rpc.e2ee.v1.ChatId chat_id = 1;
+    repeated acl.rpc.e2ee.v1.UserId participants = 2;
+    uint64 key_epoch = 3;
+    ChatState state = 4;
+    google.protobuf.Timestamp created_at = 5;
+}
+
+message CreateChatRequest {
+    repeated acl.rpc.e2ee.v1.UserId participants = 1;
+}
+
+message CreateChatResponse {
+    Chat chat = 1;
+}
+
+message GetChatRequest {
+    acl.rpc.e2ee.v1.ChatId chat_id = 1;
+}
+
+message GetChatResponse {
+    Chat chat = 1;
+}

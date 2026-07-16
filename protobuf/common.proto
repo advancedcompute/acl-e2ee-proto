@@ -1,0 +1,33 @@
+syntax = "proto3";
+package acl.rpc.e2ee.v1;
+
+import "google/protobuf/timestamp.proto";
+
+message ErrorObject {
+    int32 code = 1;
+    string detail = 2;
+}
+
+message UserId {
+    bytes id = 1;
+}
+
+message ChatId {
+    bytes id = 1;
+}
+
+message KeyId {
+    bytes id = 1;
+}
+
+enum Algorithm {
+    ALGORITHM_UNSPECIFIED = 0;
+
+    X25519 = 1;
+    ED25519 = 2;
+}
+
+message Signature {
+    Algorithm algorithm = 1;
+    bytes signature = 2;
+}

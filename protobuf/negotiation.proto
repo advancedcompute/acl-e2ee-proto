@@ -1,0 +1,69 @@
+syntax = "proto3";
+
+package acl.rpc.e2ee.v1;
+
+import "common.proto";
+import "google/protobuf/timestamp.proto";
+
+
+service NegotiationService {
+
+    rpc SendNegotiation(SendNegotiationRequest)
+        returns (SendNegotiationResponse);
+
+    rpc GetPendingNegotiations(GetPendingNegotiationsRequest)
+        returns (GetPendingNegotiationsResponse);
+
+    rpc AcceptNegotiation(AcceptNegotiationRequest)
+        returns (google.protobuf.Empty);
+
+    rpc RejectNegotiation(RejectNegotiationRequest)
+        returns (google.protobuf.Empty);
+}
+
+
+enum NegotiationType {
+    NEGOTIATION_TYPE_UNSPECIFIED = 0;
+    INITIAL = 1;
+    RENEW = 2;
+    REVOKE = 3;
+}
+
+enum NegotiationStatus {
+    NEGOTIATION_STATUS_UNSPECIFIED = 0;
+    PENDING = 1;
+    ACCEPTED = 2;
+    REJECTED = 3;
+}
+
+message ChatKeyNegotiation {
+    bytes negotiation_id = 1;
+    acl.rpc.e2ee.v1.ChatId chat_id = 2;
+    uint64 proposed_epoch = 3;
+    NegotiationType type = 4;
+    acl.rpc.e2ee.v1.UserId sender = 5;
+    repeated acl.rpc.e2ee.v1.UserId recipients = 6;
+    bytes encrypted_payload = 7;
+    google.protobuf.Timestamp created_at = 8;
+    NegotiationStatus status = 9;
+}
+
+message SendNegotiationRequest {
+    ChatKeyNegotiation negotiation = 1;
+}
+
+message SendNegotiationResponse {}
+
+message GetPendingNegotiationsRequest {}
+
+message GetPendingNegotiationsResponse {
+    repeated ChatKeyNegotiation negotiations = 1;
+}
+
+message AcceptNegotiationRequest {
+    bytes negotiation_id = 1;
+}
+
+message RejectNegotiationRequest {
+    bytes negotiation_id = 1;
+}

@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package acl.rpc.e2ee.v1;
+
+import "common.proto";
+import "google/protobuf/timestamp.proto";
+
+
+service MessagingService {
+
+    rpc SendMessage(SendMessageRequest)
+        returns (SendMessageResponse);
+
+    rpc ReceiveMessages(ReceiveMessagesRequest)
+        returns (ReceiveMessagesResponse);
+}
+
+
+message ChatMessage {
+    bytes message_id = 1;
+    acl.rpc.e2ee.v1.ChatId chat_id = 2;
+    acl.rpc.e2ee.v1.UserId sender = 3;
+    uint64 key_epoch = 4;
+    bytes ciphertext = 5;
+    bytes nonce = 6;
+    bytes authentication_tag = 7;
+    google.protobuf.Timestamp sent_at = 8;
+}
+
+message SendMessageRequest {
+    ChatMessage message = 1;
+}
+
+message SendMessageResponse {}
+
+message ReceiveMessagesRequest {
+    acl.rpc.e2ee.v1.ChatId chat_id = 1;
+}
+
+message ReceiveMessagesResponse {
+    repeated ChatMessage messages = 1;
+}
