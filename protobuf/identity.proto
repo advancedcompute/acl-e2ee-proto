@@ -12,25 +12,30 @@ service IdentityService {
         returns (GetIdentityResponse);
 }
 
-message IdentityKey {
-    acl.rpc.e2ee.v1.Algorithm algorithm = 1;
-    bytes public_key = 2;
-    bytes signed_pre_key = 3;
-    bytes signed_pre_key_signature = 4;
-    repeated bytes one_time_pre_keys = 5;
+
+
+message IdentityBundle {
+    acl.rpc.e2ee.v1.KeyAlgorithm algorithm = 1;
+    acl.rpc.e2ee.v1.PublicKey public_key = 2;
+    acl.rpc.e2ee.v1.SignedPreKey signed_pre_key = 3;
+    repeated acl.rpc.e2ee.v1.OneTimePreKey one_time_pre_keys = 4;
 }
+
 
 message RegisterIdentityRequest {
     acl.rpc.e2ee.v1.UserId user_id = 1;
-    IdentityKey identity = 2;
+    IdentityBundle identity = 2;
 }
 
-message RegisterIdentityResponse {}
+message RegisterIdentityResponse {
+    bool success = 1;
+    repeated acl.rpc.e2ee.v1.ErrorObject errors = 2;
+}
 
 message GetIdentityRequest {
     acl.rpc.e2ee.v1.UserId user_id = 1;
 }
 
 message GetIdentityResponse {
-    IdentityKey identity = 1;
+    IdentityBundle identity = 1;
 }

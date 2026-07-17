@@ -3,6 +3,7 @@ syntax = "proto3";
 package acl.rpc.e2ee.v1;
 
 import "common.proto";
+import "google/protobuf/empty.proto";
 import "google/protobuf/timestamp.proto";
 
 

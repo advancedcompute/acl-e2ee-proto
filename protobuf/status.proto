@@ -1,0 +1,21 @@
+syntax = "proto3";
+package acl.rpc.e2ee.v1;
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+
+service Status {
+  rpc Up(google.protobuf.Empty) returns (acl.rpc.e2ee.v1.StatusInfo);
+}
+
+message StatusInfo
+{
+    string id = 1;
+    string key = 2;
+    string branch = 3;
+    string commit = 4;
+    string org_name = 5;
+    string org_domain = 6;
+    google.protobuf.Timestamp up_time = 7;
+    google.protobuf.Timestamp node_time = 8;
+}

@@ -20,14 +20,38 @@ message KeyId {
     bytes id = 1;
 }
 
-enum Algorithm {
-    ALGORITHM_UNSPECIFIED = 0;
+enum KeyAlgorithm {
+    UNKNOWN = 0;
+    ED25519 = 1;
+    X25519 = 2;
+    SECP256R1 = 3;
+    KYBER1024 = 100;
+    ML_KEM_1024 = 101;
+}
 
-    X25519 = 1;
-    ED25519 = 2;
+message PublicKey {
+    KeyAlgorithm algorithm = 1;
+    bytes key = 2;
+}
+
+message SignedPreKey {
+    bytes key_id = 1;
+    PublicKey public_key = 2;
+    uint64 created_at = 3;
+    uint64 expires_at = 4;
+    bytes signature = 5;
+}
+
+message OneTimePreKey {
+    bytes key_id = 1;
+    PublicKey public_key = 2;
 }
 
 message Signature {
-    Algorithm algorithm = 1;
+    KeyAlgorithm algorithm = 1;
     bytes signature = 2;
+}
+
+message CryptoSuite {
+    string id = 1;
 }
