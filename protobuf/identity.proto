@@ -2,40 +2,46 @@ syntax = "proto3";
 package acl.rpc.e2ee.v1;
 
 import "common.proto";
+import "google/protobuf/timestamp.proto";
 
-service IdentityService {
+service IdentityService
+{
+    rpc CreateIdentity(CreateIdentityRequest) returns (CreateIdentityResponse);
 
-    rpc RegisterIdentity(RegisterIdentityRequest)
-        returns (RegisterIdentityResponse);
+    //rpc RotateIdentity() returns ();
 
-    rpc GetIdentity(GetIdentityRequest)
-        returns (GetIdentityResponse);
+    rpc GetIdentity(GetIdentityRequest) returns (GetIdentityResponse);
+
+    //rpc ListIdentities() returns ();
+
+    //rpc RevokeIdentity() returns ();
 }
 
 
 
-message IdentityBundle {
-    acl.rpc.e2ee.v1.KeyAlgorithm algorithm = 1;
-    acl.rpc.e2ee.v1.PublicKey public_key = 2;
-    acl.rpc.e2ee.v1.SignedPreKey signed_pre_key = 3;
-    repeated acl.rpc.e2ee.v1.OneTimePreKey one_time_pre_keys = 4;
+message Identity
+{
+    acl.rpc.e2ee.v1.IdentityId id = 1;
+    acl.rpc.e2ee.v1.DeviceId device = 2;
+    acl.rpc.e2ee.v1.IdentityKey public_key = 3;
+    google.protobuf.Timestamp created_at = 4;
+    bool active = 5;
 }
 
-
-message RegisterIdentityRequest {
-    acl.rpc.e2ee.v1.UserId user_id = 1;
-    IdentityBundle identity = 2;
+message CreateIdentityRequest {
+    acl.rpc.e2ee.v1.DeviceId device_id = 1;
+    acl.rpc.e2ee.v1.IdentityKey public_key = 2;
 }
 
-message RegisterIdentityResponse {
-    bool success = 1;
+message CreateIdentityResponse {
+    optional Identity identity = 1;
     repeated acl.rpc.e2ee.v1.ErrorObject errors = 2;
 }
 
 message GetIdentityRequest {
-    acl.rpc.e2ee.v1.UserId user_id = 1;
+    acl.rpc.e2ee.v1.UserId id = 1;
 }
 
 message GetIdentityResponse {
-    IdentityBundle identity = 1;
+    Identity identity = 1;
 }

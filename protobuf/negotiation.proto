@@ -9,24 +9,20 @@ import "google/protobuf/timestamp.proto";
 
 service NegotiationService {
 
-    rpc SendNegotiation(SendNegotiationRequest)
-        returns (SendNegotiationResponse);
+    rpc SendNegotiation(SendNegotiationRequest) returns (SendNegotiationResponse);
 
-    rpc GetPendingNegotiations(GetPendingNegotiationsRequest)
-        returns (GetPendingNegotiationsResponse);
+    rpc GetPendingNegotiations(GetPendingNegotiationsRequest) returns (GetPendingNegotiationsResponse);
 
-    rpc AcceptNegotiation(AcceptNegotiationRequest)
-        returns (google.protobuf.Empty);
+    rpc AcceptNegotiation(AcceptNegotiationRequest) returns (google.protobuf.Empty);
 
-    rpc RejectNegotiation(RejectNegotiationRequest)
-        returns (google.protobuf.Empty);
+    rpc RejectNegotiation(RejectNegotiationRequest) returns (google.protobuf.Empty);
 }
 
 
 enum NegotiationType {
     NEGOTIATION_TYPE_UNSPECIFIED = 0;
     INITIAL = 1;
-    RENEW = 2;
+    ROTATE = 2;
     REVOKE = 3;
 }
 

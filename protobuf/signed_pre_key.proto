@@ -1,0 +1,14 @@
+syntax = "proto3";
+package acl.rpc.e2ee.v1;
+
+import "common.proto";
+
+service SignedPreKeyService
+{
+    //rpc UploadSignedPreKey() returns ();
+
+    //rpc GetSignedPreKey() returns ();
+
+    //rpc RevokeSignedPreKey() returns ();
+}
+

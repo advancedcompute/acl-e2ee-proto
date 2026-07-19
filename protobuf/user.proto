@@ -2,13 +2,14 @@ syntax = "proto3";
 
 package acl.rpc.e2ee.v1;
 
+import "common.proto";
 import "google/protobuf/timestamp.proto";
 import "google/protobuf/empty.proto";
 
 
 message User
 {
-    uint64 id = 1;
+    acl.rpc.e2ee.v1.UserId id = 1;
     string first_name = 2;
     string last_name = 3;
     string display_name = 4;
@@ -33,24 +34,26 @@ message CreateUserRequest
 message CreateUserResponse
 {
     User user = 1;
+    acl.rpc.e2ee.v1.ErrorObject error = 2;
 }
 
 
 message GetUserRequest
 {
-    uint64 user_id = 1;
+    acl.rpc.e2ee.v1.UserId id = 1;
 }
 
 
 message GetUserResponse
 {
     User user = 1;
+    acl.rpc.e2ee.v1.ErrorObject error = 2;
 }
 
 
 message UpdateUserRequest
 {
-    uint64 user_id = 1;
+    acl.rpc.e2ee.v1.UserId id = 1;
     optional string first_name = 2;
     optional string last_name = 3;
     optional string display_name = 4;
@@ -62,12 +65,13 @@ message UpdateUserRequest
 message UpdateUserResponse
 {
     User user = 1;
+    acl.rpc.e2ee.v1.ErrorObject error = 2;
 }
 
 
 message DeleteUserRequest
 {
-    uint64 user_id = 1;
+    acl.rpc.e2ee.v1.UserId id = 1;
 }
 
 

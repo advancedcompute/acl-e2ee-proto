@@ -8,11 +8,17 @@ import "google/protobuf/timestamp.proto";
 
 service MessagingService {
 
-    rpc SendMessage(SendMessageRequest)
-        returns (SendMessageResponse);
+    rpc SendMessage(SendMessageRequest) returns (SendMessageResponse);
 
-    rpc ReceiveMessages(ReceiveMessagesRequest)
-        returns (ReceiveMessagesResponse);
+    rpc ReceiveMessages(ReceiveMessagesRequest) returns (ReceiveMessagesResponse);
+
+    //rpc Subscribe() returns ();
+
+    //rpc Ack() returns ();
+
+    //rpc Sync() returns ();
+
+    //rpc GetHistory() returns ();
 }
 
 

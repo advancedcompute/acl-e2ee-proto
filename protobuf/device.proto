@@ -2,20 +2,19 @@ syntax = "proto3";
 
 package acl.rpc.e2ee.v1;
 
+import "common.proto";
 import "google/protobuf/timestamp.proto";
 import "google/protobuf/empty.proto";
 
 
 message Device
 {
-    uint64 id = 1;
-    uint64 user_id = 2;
-    string device_id = 3;
-    string device_name = 4;
-    DeviceType type = 5;
-    bool active = 6;
-    google.protobuf.Timestamp created_at = 7;
-    google.protobuf.Timestamp last_seen_at = 8;
+    acl.rpc.e2ee.v1.DeviceId id = 1;
+    string name = 2;
+    DeviceType type = 3;
+    bool active = 4;
+    google.protobuf.Timestamp created_at = 5;
+    google.protobuf.Timestamp last_seen_at = 6;
 }
 
 
@@ -31,8 +30,8 @@ enum DeviceType
 
 message RegisterDeviceRequest
 {
-    uint64 user_id = 1;
-    string device_id = 2;
+    UserId user = 1;
+    string client_device_id = 2;
     string device_name = 3;
     DeviceType type = 4;
 }

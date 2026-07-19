@@ -6,29 +6,29 @@ import "google/protobuf/timestamp.proto";
 
 service ChatService {
 
-    rpc CreateChat(CreateChatRequest)
-        returns (CreateChatResponse);
+    rpc CreateChat(CreateChatRequest) returns (CreateChatResponse);
 
-    rpc GetChat(GetChatRequest)
-        returns (GetChatResponse);
+    rpc GetChat(GetChatRequest) returns (GetChatResponse);
 }
 
 enum ChatState {
     CHAT_STATE_UNSPECIFIED = 0;
     ACTIVE = 1;
     REVOKED = 2;
+    ARCHIVED = 3;
+    DELETED = 4;
 }
 
 message Chat {
     acl.rpc.e2ee.v1.ChatId chat_id = 1;
-    repeated acl.rpc.e2ee.v1.UserId participants = 2;
+    repeated acl.rpc.e2ee.v1.UserId members = 2;
     uint64 key_epoch = 3;
     ChatState state = 4;
     google.protobuf.Timestamp created_at = 5;
 }
 
 message CreateChatRequest {
-    repeated acl.rpc.e2ee.v1.UserId participants = 1;
+    repeated acl.rpc.e2ee.v1.UserId members = 1;
 }
 
 message CreateChatResponse {

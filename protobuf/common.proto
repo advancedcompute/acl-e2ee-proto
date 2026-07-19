@@ -4,21 +4,31 @@ package acl.rpc.e2ee.v1;
 import "google/protobuf/timestamp.proto";
 
 message ErrorObject {
-    int32 code = 1;
+    string code = 1;
     string detail = 2;
 }
 
 message UserId {
-    bytes id = 1;
+    uint64 value = 1;
+}
+
+message DeviceId {
+    uint64 value = 1;
 }
 
 message ChatId {
-    bytes id = 1;
+    uint64 value = 1;
 }
 
 message KeyId {
-    bytes id = 1;
+    uint64 value = 1;
 }
+
+message IdentityId {
+    uint64 value = 1;
+}
+
+
 
 enum KeyAlgorithm {
     UNKNOWN = 0;
@@ -29,29 +39,25 @@ enum KeyAlgorithm {
     ML_KEM_1024 = 101;
 }
 
-message PublicKey {
+message IdentityKey {
     KeyAlgorithm algorithm = 1;
     bytes key = 2;
 }
 
 message SignedPreKey {
-    bytes key_id = 1;
-    PublicKey public_key = 2;
+    KeyId id = 1;
+    IdentityKey public_key = 2;
     uint64 created_at = 3;
     uint64 expires_at = 4;
     bytes signature = 5;
 }
 
 message OneTimePreKey {
-    bytes key_id = 1;
-    PublicKey public_key = 2;
+    KeyId id = 1;
+    IdentityKey public_key = 2;
 }
 
 message Signature {
     KeyAlgorithm algorithm = 1;
     bytes signature = 2;
-}
-
-message CryptoSuite {
-    string id = 1;
 }

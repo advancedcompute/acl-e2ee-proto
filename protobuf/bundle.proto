@@ -1,0 +1,12 @@
+syntax = "proto3";
+package acl.rpc.e2ee.v1;
+
+import "common.proto";
+
+service BundleService
+{
+    //rpc GetBundle() returns ();
+
+}
+
+
