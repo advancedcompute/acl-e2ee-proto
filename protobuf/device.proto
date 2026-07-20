@@ -30,7 +30,7 @@ enum DeviceType
 
 message RegisterDeviceRequest
 {
-    UserId user = 1;
+    UserId user_id = 1;
     string client_device_id = 2;
     string device_name = 3;
     DeviceType type = 4;
@@ -40,24 +40,26 @@ message RegisterDeviceRequest
 message RegisterDeviceResponse
 {
     Device device = 1;
+    acl.rpc.e2ee.v1.ErrorObject error = 2;
 }
 
 
 message GetDeviceRequest
 {
-    uint64 device_id = 1;
+    acl.rpc.e2ee.v1.DeviceId device_id = 1;
 }
 
 
 message GetDeviceResponse
 {
     Device device = 1;
+    acl.rpc.e2ee.v1.ErrorObject error = 2;
 }
 
 
 message ListUserDevicesRequest
 {
-    uint64 user_id = 1;
+    acl.rpc.e2ee.v1.UserId user_id = 1;
 }
 
 
@@ -69,7 +71,7 @@ message ListUserDevicesResponse
 
 message UpdateDeviceRequest
 {
-    uint64 device_id = 1;
+    acl.rpc.e2ee.v1.DeviceId device_id = 1;
     optional string device_name = 2;
     optional bool active = 3;
 }
@@ -78,18 +80,19 @@ message UpdateDeviceRequest
 message UpdateDeviceResponse
 {
     Device device = 1;
+    acl.rpc.e2ee.v1.ErrorObject error = 2;
 }
 
 
 message RemoveDeviceRequest
 {
-    uint64 device_id = 1;
+    acl.rpc.e2ee.v1.DeviceId device_id = 1;
 }
 
 
 message TouchDeviceRequest
 {
-    uint64 device_id = 1;
+    acl.rpc.e2ee.v1.DeviceId device_id = 1;
 }
 
 

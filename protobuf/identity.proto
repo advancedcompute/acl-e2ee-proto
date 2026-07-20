@@ -1,4 +1,5 @@
 syntax = "proto3";
+
 package acl.rpc.e2ee.v1;
 
 import "common.proto";
@@ -8,40 +9,77 @@ service IdentityService
 {
     rpc CreateIdentity(CreateIdentityRequest) returns (CreateIdentityResponse);
 
-    //rpc RotateIdentity() returns ();
+    rpc RotateIdentity(RotateIdentityRequest) returns (RotateIdentityResponse);
 
     rpc GetIdentity(GetIdentityRequest) returns (GetIdentityResponse);
 
-    //rpc ListIdentities() returns ();
+    rpc ListIdentities(ListIdentitiesRequest) returns (ListIdentitiesResponse);
 
-    //rpc RevokeIdentity() returns ();
+    rpc RevokeIdentity(RevokeIdentityRequest) returns (RevokeIdentityResponse);
 }
-
-
 
 message Identity
 {
     acl.rpc.e2ee.v1.IdentityId id = 1;
-    acl.rpc.e2ee.v1.DeviceId device = 2;
+    acl.rpc.e2ee.v1.DeviceId device_id = 2;
     acl.rpc.e2ee.v1.IdentityKey public_key = 3;
     google.protobuf.Timestamp created_at = 4;
     bool active = 5;
 }
 
-message CreateIdentityRequest {
+message CreateIdentityRequest
+{
     acl.rpc.e2ee.v1.DeviceId device_id = 1;
     acl.rpc.e2ee.v1.IdentityKey public_key = 2;
 }
 
-message CreateIdentityResponse {
+message CreateIdentityResponse
+{
     optional Identity identity = 1;
     repeated acl.rpc.e2ee.v1.ErrorObject errors = 2;
 }
 
-message GetIdentityRequest {
-    acl.rpc.e2ee.v1.UserId id = 1;
+message RotateIdentityRequest
+{
+    acl.rpc.e2ee.v1.IdentityId identity_id = 1;
+    acl.rpc.e2ee.v1.IdentityKey new_public_key = 2;
 }
 
-message GetIdentityResponse {
-    Identity identity = 1;
+message RotateIdentityResponse
+{
+    optional Identity identity = 1;
+    repeated acl.rpc.e2ee.v1.ErrorObject errors = 2;
+}
+
+message GetIdentityRequest
+{
+    acl.rpc.e2ee.v1.IdentityId identity_id = 1;
+}
+
+message GetIdentityResponse
+{
+    optional Identity identity = 1;
+    repeated acl.rpc.e2ee.v1.ErrorObject errors = 2;
+}
+
+message ListIdentitiesRequest
+{
+    acl.rpc.e2ee.v1.DeviceId device_id = 1;
+    bool include_revoked = 2;
+}
+
+message ListIdentitiesResponse
+{
+    repeated Identity identities = 1;
+    repeated acl.rpc.e2ee.v1.ErrorObject errors = 2;
+}
+
+message RevokeIdentityRequest
+{
+    acl.rpc.e2ee.v1.IdentityId identity_id = 1;
+}
+
+message RevokeIdentityResponse
+{
+    repeated acl.rpc.e2ee.v1.ErrorObject errors = 1;
 }
